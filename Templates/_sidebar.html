@@ -1,0 +1,36 @@
+<aside class="sidebar">
+  <div class="sidebar-top">
+    <a class="brand" href="{{ url_for('home') }}" aria-label="Accueil Connect">
+      <span class="brand-con">Con</span><span class="brand-nect">nect</span>
+    </a>
+  </div>
+  <nav class="sidebar-nav" aria-label="Navigation principale">
+    <a class="sidebar-link{% if request.endpoint == 'home' %} is-active{% endif %}"
+      href="{{ url_for('home') }}"{% if request.endpoint == 'home' %} aria-current="page"{% endif %}>
+      <span class="sidebar-icon" aria-hidden="true">
+        <img src="{{ url_for('app_icon', filename='home.png') }}" alt="">
+      </span>
+      <span>Accueil</span>
+    </a>
+    <a class="sidebar-link{% if request.endpoint in ['rooms_page', 'chat_page'] %} is-active{% endif %}"
+      href="{{ url_for('rooms_page') }}"{% if request.endpoint in ['rooms_page', 'chat_page'] %} aria-current="page"{% endif %}>
+      <span class="sidebar-icon" aria-hidden="true">
+        <img src="{{ url_for('app_icon', filename='meeting.png') }}" alt="">
+      </span>
+      <span>Rooms</span>
+    </a>
+    <p class="sidebar-group-label">Actions Room</p>
+    <button id="create-conversation" class="sidebar-link" type="button">
+      <span class="sidebar-icon" aria-hidden="true">
+        <img src="{{ url_for('app_icon', filename='conversation.png') }}" alt="">
+      </span>
+      <span>Créer une Room</span>
+    </button>
+    <button id="join-conversation" class="sidebar-link" type="button">
+      <span class="sidebar-icon" aria-hidden="true">
+        <img src="{{ url_for('app_icon', filename='messages.png') }}" alt="">
+      </span>
+      <span>Rejoindre une Room</span>
+    </button>
+  </nav>
+</aside>

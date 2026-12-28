@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Se connecter | Connect</title>
+  <link rel="icon" type="image/png" href="{{ url_for('app_icon', filename='messages.png') }}">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-page" data-url="{{ url }}" data-key="{{ key }}">
+  <strong class="brand" aria-label="Connect"><span class="brand-con">Con</span><span class="brand-nect">nect</span></strong>
+  <aside>
+    <p class="bulle rose">Salut l’équipe !</p>
+    <p class="bulle jaune">On se retrouve ici ?</p>
+    <h2>Communiquer autrement.</h2>
+  </aside>
+  <main>
+    <h1>Se connecter</h1>
+    <form id="form" data-mode="login">
+      <label for="email">Adresse e-mail</label>
+      <input id="email" type="email" required autocomplete="email" aria-describedby="email-error">
+      <span id="email-error" class="field-error" aria-live="polite" hidden>Veuillez renseigner ce champ.</span>
+      <label for="password">Mot de passe</label>
+      <div class="password-field">
+        <input id="password" type="password" required autocomplete="current-password" aria-describedby="password-error">
+        <button type="button" class="password-toggle" data-password-toggle="password" data-password-label="le mot de passe" aria-controls="password" aria-label="Voir le mot de passe" aria-pressed="false">
+          <svg class="eye-icon eye-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg class="eye-icon eye-closed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8M9.9 5.2A11 11 0 0112 5c6.5 0 10 7 10 7a14 14 0 01-3 3.8M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7a10.7 10.7 0 004.1-.8"/></svg>
+        </button>
+      </div>
+      <span id="password-error" class="field-error" aria-live="polite" hidden>Veuillez renseigner ce champ.</span>
+      <button type="submit">Se connecter</button>
+    </form>
+    <p id="message" role="status"></p>
+    <p>Pas encore de compte ? <a href="{{ url_for('register') }}">Créer un compte</a></p>
+  </main>
+  <script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" crossorigin="anonymous"></script>
+  <script src="{{ url_for('static', filename='client.js') }}"></script>
+  <script src="{{ url_for('static', filename='auth.js') }}"></script>
+</body>
+</html>

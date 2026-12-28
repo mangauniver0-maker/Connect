@@ -1,0 +1,15 @@
+<div class="profile-control">
+  <button id="profile-button" class="profile-avatar" type="button" aria-label="Ouvrir le profil" aria-expanded="false" aria-controls="profile-menu">
+    <span id="profile-initial" aria-hidden="true">?</span>
+  </button>
+  <div id="profile-menu" class="profile-menu" hidden>
+    <button id="account-settings-button" type="button">
+      <img src="{{ url_for('app_icon', filename='parametres.png') }}" alt="" aria-hidden="true">
+      <span>Paramètres du compte</span>
+    </button>
+    <button id="logout-btn" type="button">
+      <img src="{{ url_for('app_icon', filename='se-deconnecter.png') }}" alt="" aria-hidden="true">
+      <span class="logout-label">Déconnexion</span>
+    </button>
+  </div>
+</div>

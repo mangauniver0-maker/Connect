@@ -1,0 +1,57 @@
+<dialog id="account-settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
+  <div class="settings-dialog-header">
+    <div>
+      <p class="settings-eyebrow">Votre espace</p>
+      <h2 id="settings-title">Paramètres du compte</h2>
+    </div>
+    <button id="close-settings" class="settings-close" type="button" aria-label="Fermer les paramètres">×</button>
+  </div>
+
+  <section class="settings-section" aria-labelledby="profile-settings-title">
+    <div class="settings-section-heading">
+      <span class="settings-section-icon" aria-hidden="true">◎</span>
+      <div>
+        <h3 id="profile-settings-title">Profil</h3>
+        <p>Personnalisez le nom affiché sur votre compte.</p>
+      </div>
+    </div>
+    <form id="pseudo-form" class="profile-settings-form">
+      <label for="pseudo-input">Pseudonyme</label>
+      <input id="pseudo-input" name="pseudo" type="text" minlength="3" maxlength="30" autocomplete="nickname" required>
+      <p id="settings-status" class="settings-status" role="status" aria-live="polite"></p>
+      <button id="save-pseudo" class="settings-save" type="submit">Enregistrer</button>
+    </form>
+  </section>
+
+  <section class="settings-section" aria-labelledby="security-settings-title">
+    <div class="settings-section-heading">
+      <span class="settings-section-icon" aria-hidden="true">◇</span>
+      <div>
+        <h3 id="security-settings-title">Sécurité</h3>
+        <p>La gestion du mot de passe sera bientôt disponible.</p>
+      </div>
+    </div>
+    <button class="setting-unavailable" type="button" disabled>
+      <span>Modifier le mot de passe</span>
+      <span class="settings-badge">Bientôt</span>
+    </button>
+  </section>
+
+  <section class="settings-section" aria-labelledby="preferences-settings-title">
+    <div class="settings-section-heading">
+      <span class="settings-section-icon" aria-hidden="true">☼</span>
+      <div>
+        <h3 id="preferences-settings-title">Préférences</h3>
+        <p>Ces options seront activées dans une prochaine version.</p>
+      </div>
+    </div>
+    <button class="setting-unavailable" type="button" disabled>
+      <span>Notifications</span>
+      <span class="settings-badge">Bientôt</span>
+    </button>
+    <button class="setting-unavailable" type="button" disabled>
+      <span>Apparence</span>
+      <span class="settings-badge">Bientôt</span>
+    </button>
+  </section>
+</dialog>

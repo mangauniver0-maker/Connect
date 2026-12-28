@@ -1,0 +1,13 @@
+.rooms-page .rooms-list { display:grid; gap:.75rem; }
+.rooms-page .room-card { display:grid; gap:.7rem; padding:1.1rem 1.2rem; border:1px solid #eeebf5; border-radius:.9rem; background:var(--blanc); }
+.rooms-page .room-card-header { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; }
+.rooms-page .room-card h3 { margin:0; font-size:1.05rem; line-height:1.3; }
+.rooms-page .room-card-description { margin:0; color:#6f6b7d; font-size:.9rem; }
+.rooms-page .room-card-details { display:flex; flex-wrap:wrap; gap:.5rem 1.25rem; margin:0; color:#625e72; font-size:.85rem; }
+.rooms-page .room-capacity-status { flex:0 0 auto; padding:.15rem .55rem; border-radius:1rem; font-size:.75rem; font-weight:600; }
+.rooms-page .room-capacity-status.is-available { background:#e9f7ef; color:#146c43; }
+.rooms-page .room-capacity-status.is-full { background:#fff0f0; color:#b00045; }
+@media (max-width:640px) {
+  .rooms-page .room-card { padding:.9rem; }
+  .rooms-page .room-card-header { flex-direction:column; gap:.5rem; }
+}

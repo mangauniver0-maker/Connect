@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect | Accueil</title>
+  <link rel="icon" type="image/png" href="{{ url_for('app_icon', filename='messages.png') }}">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="home-page" data-url="{{ url }}" data-key="{{ key }}" data-room-icon="{{ url_for('app_icon', filename='meeting.png') }}">
+  {% include "_sidebar.html" %}
+
+  <main class="dashboard">
+    <header class="dashboard-header">
+      <section class="welcome-section">
+        <h1 id="welcome">Bienvenue sur Connect</h1>
+        <p id="home-status" class="home-status" role="status">Chargement de votre compte…</p>
+      </section>
+      {% include "_profile_control.html" %}
+    </header>
+
+    {% include "_settings_dialog.html" %}
+
+    <section class="conversations-section" aria-labelledby="conversations-title">
+      <div class="section-heading">
+        <h2 id="conversations-title">Mes conversations</h2>
+        <span class="conversation-count">0</span>
+      </div>
+      <p id="room-connection-status" class="room-status" role="status" aria-live="polite"></p>
+      <p id="room-list-status" class="room-status" role="status" aria-live="polite"></p>
+      <div id="conversations-list">
+        <div class="empty-state">
+          <div class="empty-icon" aria-hidden="true">💬</div>
+          <h3>Aucune conversation</h3>
+          <p>Vos conversations apparaîtront ici. Créez-en une pour commencer.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/socket.io-client@4.8.1/dist/socket.io.min.js" crossorigin="anonymous"></script>
+  <script src="{{ url_for('static', filename='client.js') }}"></script>
+  <script src="{{ url_for('static', filename='home.js') }}"></script>
+  <script src="{{ url_for('static', filename='rooms.js') }}"></script>
+</body>
+</html>
